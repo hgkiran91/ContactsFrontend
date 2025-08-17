@@ -1,0 +1,64 @@
+<body>
+
+    <div class="login-card shadow-sm mx-auto mt-5 p-4 rounded">
+        <h2 class="text-center mb-4">Sign In</h2>
+        <form [formGroup]="signUpForm">
+            <div class="mb-3">
+                <label for="userName" class="form-label">UserName</label>
+                <input type="text" formControlName="userName" class="form-control" placeholder="Enter UserName"
+                    required />
+                @if(signUpForm.controls['userName'].touched){
+                <div class="text-danger">
+                    @if (signUpForm.controls['userName'].errors?.['required']) {
+                    <span>Username required</span>
+                    }
+                </div>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email address</label>
+                <input type="email" formControlName="email" class="form-control" placeholder="Enter Email" required />
+                @if(signUpForm.controls['email'].touched){
+                <div class="text-danger">
+                    @if (signUpForm.controls['email'].errors?.['required']) {
+                    <span>Email or Username required</span>
+                    }
+                    @if (signUpForm.controls['email'].errors?.['pattern']) {
+                    <span>Email is not correct</span>
+                    }
+                </div>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" formControlName="password" class="form-control" placeholder="Password"
+                    required />
+                @if (signUpForm.controls['password'].touched) {
+                <div class="text-danger">
+                    @if (signUpForm.controls['password'].errors?.['required']) {
+                    <span>Password required</span>
+                    }
+                </div>
+                }
+            </div>
+
+            <div class="d-grid">
+                <button type="button" class="btn btn-primary" (click)="onSignIn()" [disabled]="signUpForm.invalid">Sign
+                    Up</button>
+            </div>
+
+            @if (emailId == true) {
+            <div class="alert alert-danger mt-2" role="alert">
+                Email already Exists!
+            </div>
+            }
+
+            <div class="d-grid mt-3">
+                <button type="button" class="btn btn-primary" (click)="onLogin()">Login</button>
+            </div>
+        </form>
+    </div>
+
+</body>
