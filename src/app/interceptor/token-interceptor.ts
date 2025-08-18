@@ -11,29 +11,43 @@ export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
   // console.log("Token: ", token);
   let newReq = req;
 
-  if (token) {
-    let decodeToken = jwtDecode(token);
-    const isExpired = decodeToken && decodeToken.exp ? decodeToken.exp < Date.now() / 1000 : false;
-    if (isExpired) {
-      console.log("Token Expired");
-      localStorage.removeItem("accessToken");
-      router.navigateByUrl("/login");
-      // Return the original request or an empty observable to satisfy the return type
-      return next(req);
-    } else {
-      newReq = req.clone({
-        setHeaders: {
-          Authorization: `Bearer ${token}`
-        }
-      });
-      console.log("New Req: ", newReq);
-
-    }
+  if(token) {
+    newReq = req.clone({
+      setHeaders: {
+        Authorization: `Bearer ${token}`
+      }
+    })
+    console.log("Interceptor Request: ", newReq);
   } else {
-    console.log("No Token");
+    console.log("No Token!....Redirecting to Login Page");
     router.navigateByUrl("/login");
   }
-  // Always return next(req) if no token is present
-  // return next(req);
+
   return next(newReq);
+
+  // if (token) {
+  //   let decodeToken = jwtDecode(token);
+  //   const isExpired = decodeToken && decodeToken.exp ? decodeToken.exp < Date.now() / 1000 : false;
+  //   if (isExpired) {
+  //     console.log("Token Expired");
+  //     localStorage.removeItem("accessToken");
+  //     router.navigateByUrl("/login");
+  //     // Return the original request or an empty observable to satisfy the return type
+  //     return next(req);
+  //   } else {
+  //     newReq = req.clone({
+  //       setHeaders: {
+  //         Authorization: `Bearer ${token}`
+  //       }
+  //     });
+  //     console.log("New Req: ", newReq);
+
+  //   }
+  // } else {
+  //   console.log("No Token");
+  //   router.navigateByUrl("/login");
+  // }
+  // // Always return next(req) if no token is present
+  // // return next(req);
+  // return next(newReq);
 };
