@@ -3,6 +3,7 @@ import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
+import { Master } from '../../services/master';
 
 @Component({
   selector: 'app-login',
@@ -19,12 +20,14 @@ export class Login {
 
   http = inject(HttpClient);
   router = inject(Router);
+  masterService = inject(Master);
 
   onLogin() {
     // debugger;
     const loginDetails = this.loginForm.value;
     console.log("Lofin Details: ", loginDetails);
-    this.http.post("http://localhost:8001/api/v1/users/login", loginDetails).subscribe({
+    // this.http.post("http://localhost:8001/api/v1/users/login", loginDetails).subscribe({
+    this.masterService.postApi("/users/login", loginDetails).subscribe({
       next: (response: any) => {
         // debugger
         if (response.result) {

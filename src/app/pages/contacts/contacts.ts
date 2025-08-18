@@ -27,11 +27,11 @@ export class Contacts implements OnInit {
   }
 
   ngOnInit(): void {
-
+    // this.getContacts();
   }
 
   getContacts() {
-    this.masterService.getApi("").subscribe({
+    this.masterService.getApi("/contacts/","").subscribe({
       // this.http.get("http://localhost:8001/api/v1/contacts/").subscribe({
       next: (response: any) => {
         // console.log("Contacts Data: ", response.data);
@@ -58,7 +58,7 @@ export class Contacts implements OnInit {
   onUpdate(contactData: any) {
     const UpdatedContactData = contactData.value;
     // const url = "http://localhost:8001/api/v1/contacts/" + UpdatedContactData.id;
-    this.masterService.updateApi(UpdatedContactData.id, UpdatedContactData).subscribe({
+    this.masterService.updateApi("/contacts/", UpdatedContactData.id, UpdatedContactData).subscribe({
       // this.http.put(url, UpdatedContactData).subscribe({
       next: (response: any) => {
         this.getContacts();
@@ -86,7 +86,7 @@ export class Contacts implements OnInit {
 
   onDelete(contactId: number) {
     console.log("Contact Id: ", contactId);
-    this.masterService.deleteApi(contactId).subscribe({
+    this.masterService.deleteApi("/contacts/", contactId).subscribe({
       // this.http.delete("http://localhost:8001/api/v1/contacts/" + contactId).subscribe({
       next: (response: any) => {
         alert("Message: Deleted Contact!");
@@ -99,7 +99,7 @@ export class Contacts implements OnInit {
 
   onSaveContact() {
     const contacts = this.contactForm.value;
-    this.masterService.postApi("create", contacts).subscribe({
+    this.masterService.postApi("/contacts/create", contacts).subscribe({
       // this.http.post("http://localhost:8001/api/v1/contacts/create", contacts).subscribe({
       next: (response: any) => {
         alert(`Message: ${response.message}`);
